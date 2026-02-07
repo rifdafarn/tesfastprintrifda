@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Daftar Produk{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Daftar Produk</h3>
+    <a href="{% url 'produk_create' %}" class="btn btn-primary">
+        + Tambah Produk
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0 align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nama Produk</th>
+                    <th>Harga</th>
+                    <th>Kategori</th>
+                    <th width="180" class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produk %}
+                <tr>
+                    <td>{{ p.nama_produk }}</td>
+                    <td>Rp {{ p.harga|intcomma }}</td>
+                    <td>{{ p.kategori }}</td>
+                    <td class="text-center">
+                        <a
+                            href="{% url 'produk_edit' p.id %}"
+                            class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
+
+                        <form
+                            method="post"
+                            style="display:inline;"
+                            onsubmit="return confirm('Yakin ingin menghapus {{ p.nama_produk }}?')">
+                            {% csrf_token %}
+                            <input type="hidden" name="hapus_id" value="{{ p.id }}">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">
+                        Data produk kosong
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
